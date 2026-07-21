@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiener Liebeslabor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="app-shell">
+    <header class="topbar" aria-label="Spielkopf">
+      <div>
+        <p class="kicker">Wiener Liebeslabor</p>
+        <h1 id="screen-title">Vienna Love Lab</h1>
+      </div>
+      <div class="top-actions">
+        <button id="menu-button" class="icon-button" type="button" aria-label="Menü">☰</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="title-screen" class="screen active" aria-labelledby="title-heading">
+        <div class="hero">
+          <div class="hero-mark" aria-hidden="true">W</div>
+          <div>
+            <p class="kicker">Deutsch B1 Visual Novel</p>
+            <h2 id="title-heading">Wiener Liebeslabor</h2>
+            <p class="lead">Sommer in Wien, klare Worte, schwierige Gefühle und genug Grammatik, um nicht in Panik zu geraten.</p>
+          </div>
+        </div>
+        <div class="menu-grid">
+          <button data-action="new">Neu beginnen</button>
+          <button data-action="continue">Fortsetzen</button>
+          <button data-view="saves">Speicherdaten</button>
+          <button data-view="vocab">Vokabelheft</button>
+          <button data-view="endings">Enden</button>
+          <button data-view="settings">Einstellungen</button>
+          <button data-view="about">Über dieses Spiel</button>
+        </div>
+      </section>
+
+      <section id="name-screen" class="screen" aria-labelledby="name-heading">
+        <h2 id="name-heading">Wie heißt du?</h2>
+        <p class="muted">Die Hauptfigur ist eine erwachsene Studentin aus Japan, die in Wien lebt und Deutsch auf B1-Niveau übt.</p>
+        <label class="field">Name
+          <input id="player-name" autocomplete="name" maxlength="32" placeholder="z. B. Hana">
+        </label>
+        <button id="start-game" type="button">Zum Deutschkurs gehen</button>
+      </section>
+
+      <section id="game-screen" class="screen" aria-labelledby="game-heading">
+        <div class="game-layout">
+          <aside class="status-panel" aria-label="Werte">
+            <h2 id="game-heading">Status</h2>
+            <div id="chapter-badge" class="badge"></div>
+            <div id="character-stats"></div>
+            <div id="player-stats"></div>
+          </aside>
+          <article class="novel-panel">
+            <div id="scene-location" class="kicker"></div>
+            <div id="speaker-card" class="speaker-card">
+              <span id="speaker-symbol" aria-hidden="true"></span>
+              <strong id="speaker-name"></strong>
+            </div>
+            <p id="scene-text" class="dialogue"></p>
+            <p id="translation-text" class="translation"></p>
+            <div id="learning-box" class="learning-box" hidden></div>
+            <div id="choice-list" class="choices" role="group" aria-label="Antworten"></div>
+        <div id="feedback-box" class="feedback" aria-live="polite"></div>
+            <details id="developer-box" class="developer-box" hidden>
+              <summary>Scenario debug</summary>
+              <pre id="developer-info"></pre>
+            </details>
+            <div class="game-actions">
+              <button data-view="history" type="button">Verlauf</button>
+              <button data-action="quick-save" type="button">Speichern</button>
+              <button data-action="auto" type="button">Auto</button>
+              <button data-action="skip" type="button">Schnell</button>
+              <button data-view="settings" type="button">Einstellungen</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen" aria-labelledby="quiz-heading">
+        <h2 id="quiz-heading">Kurze Wiederholung</h2>
+        <div id="quiz-list"></div>
+        <button id="finish-quiz" type="button">Weiter</button>
+      </section>
+
+      <section id="vocab-screen" class="screen" aria-labelledby="vocab-heading">
+        <h2 id="vocab-heading">Vokabelheft</h2>
+        <div class="filters">
+          <input id="vocab-search" aria-label="Vokabel suchen" placeholder="Suchen">
+          <select id="vocab-category" aria-label="Kategorie"></select>
+          <select id="vocab-filter" aria-label="Filter">
+            <option value="all">Alle</option>
+            <option value="favorite">Favoriten</option>
+            <option value="learned">Gelernt</option>
+            <option value="hard">Schwierig</option>
+          </select>
+        </div>
+        <div id="vocab-list" class="card-list"></div>
+      </section>
+
+      <section id="endings-screen" class="screen" aria-labelledby="endings-heading">
+        <h2 id="endings-heading">Enden</h2>
+        <div id="ending-list" class="card-list"></div>
+      </section>
+
+      <section id="saves-screen" class="screen" aria-labelledby="saves-heading">
+        <h2 id="saves-heading">Speicherdaten</h2>
+        <div id="save-slots" class="card-list"></div>
+        <div class="data-row">
+          <button data-action="export" type="button">JSON exportieren</button>
+          <label class="file-button">JSON importieren<input id="import-file" type="file" accept="application/json"></label>
+          <button data-action="reset" class="danger" type="button">Von vorne</button>
+        </div>
+        <textarea id="export-box" readonly aria-label="Exportierte JSON-Daten"></textarea>
+      </section>
+
+      <section id="settings-screen" class="screen" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Einstellungen</h2>
+        <label class="field">Anzeige
+          <select id="lang-mode">
+            <option value="de">Deutsch</option>
+            <option value="ja">Deutsch + Japanisch</option>
+            <option value="en">Deutsch + Englisch</option>
+            <option value="study">Lernmodus</option>
+          </select>
+        </label>
+        <label class="field">Textgröße
+          <input id="font-size" type="range" min="16" max="24" value="18">
+        </label>
+        <label class="field">Thema
+          <select id="theme-mode">
+            <option value="dark">Dunkel</option>
+            <option value="light">Hell</option>
+          </select>
+        </label>
+        <label class="check"><input id="reduce-motion" type="checkbox"> Bewegung reduzieren</label>
+        <label class="check"><input id="developer-mode" type="checkbox"> Entwicklungsmodus</label>
+      </section>
+
+      <section id="history-screen" class="screen" aria-labelledby="history-heading">
+        <h2 id="history-heading">Verlauf</h2>
+        <div id="history-list" class="card-list"></div>
+      </section>
+
+      <section id="about-screen" class="screen" aria-labelledby="about-heading">
+        <h2 id="about-heading">Über dieses Spiel</h2>
+        <p>Ein kurzes Lernspiel für Deutsch auf B1-Niveau. Es geht um Beziehung, Alltag, Grenzen, Kultur und die Frage, ob Liebe immer eine Person braucht.</p>
+        <p>Alle Figuren sind erwachsen. Das Spiel nutzt keine externen Dienste und speichert nur lokal im Browser.</p>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <button data-view="title" type="button">Titel</button>
+      <button data-view="game" type="button">Spiel</button>
+      <button data-view="vocab" type="button">Vokabeln</button>
+      <button data-view="endings" type="button">Enden</button>
+    </footer>
+  </div>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button value="cancel">Abbrechen</button>
+        <button value="ok" class="danger">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="translations.js"></script>
+  <script src="data/characters.js"></script>
+  <script src="data/vocabulary.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="data/endings.js"></script>
+  <script src="story/chapter1.js"></script>
+  <script src="story/chapter2.js"></script>
+  <script src="story/chapter3.js"></script>
+  <script src="story/chapter4.js"></script>
+  <script src="story/chapter5.js"></script>
+  <script src="story/epilogues.js"></script>
+  <script src="story/index.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+window.I18N = {
+  ui: {
+    de: {
+      newGame: "Neu beginnen",
+      continue: "Fortsetzen",
+      save: "Speichern",
+      delete: "Löschen",
+      empty: "Leer",
+      learned: "Gelernt",
+      favorite: "Favorit",
+      hard: "Schwierig",
+      locked: "Nicht freigeschaltet",
+      unlocked: "Freigeschaltet",
+      endingHint: "Hinweis",
+      chapter: "Kapitel",
+      quizCorrect: "Richtig.",
+      quizWrong: "Noch nicht. Die Erklärung bleibt sichtbar.",
+      importOk: "Import erfolgreich.",
+      importBad: "Diese JSON-Datei passt nicht zum Spielstand.",
+      recovered: "Die Szene war ungültig. Das Spiel wurde sicher zurückgesetzt."
+    },
+    ja: {
+      newGame: "新しく始める",
+      continue: "続きから",
+      save: "保存",
+      delete: "削除",
+      empty: "空",
+      learned: "学習済み",
+      favorite: "お気に入り",
+      hard: "苦手",
+      locked: "未解放",
+      unlocked: "解放済み",
+      endingHint: "ヒント",
+      chapter: "章",
+      quizCorrect: "正解です。",
+      quizWrong: "まだ違います。解説を確認できます。",
+      importOk: "インポートしました。",
+      importBad: "このJSONはゲームデータとして読み込めません。",
+      recovered: "不正な場面IDから安全に復旧しました。"
+    },
+    en: {
+      newGame: "New game",
+      continue: "Continue",
+      save: "Save",
+      delete: "Delete",
+      empty: "Empty",
+      learned: "Learned",
+      favorite: "Favorite",
+      hard: "Difficult",
+      locked: "Locked",
+      unlocked: "Unlocked",
+      endingHint: "Hint",
+      chapter: "Chapter",
+      quizCorrect: "Correct.",
+      quizWrong: "Not yet. The explanation stays visible.",
+      importOk: "Import successful.",
+      importBad: "That JSON does not match this game.",
+      recovered: "Invalid scene recovered safely."
+    }
+  },
+  labels: {
+    direkt: { ja: "率直", en: "direct" },
+    höflich: { ja: "丁寧", en: "polite" },
+    romantisch: { ja: "ロマンチック", en: "romantic" },
+    neutral: { ja: "中立", en: "neutral" },
+    vorsichtig: { ja: "慎重", en: "careful" },
+    humorvoll: { ja: "ユーモア", en: "humorous" },
+    unnatürlich: { ja: "不自然", en: "unnatural" },
+    "zu stark": { ja: "強すぎる", en: "too strong" }
+  }
+};

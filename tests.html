@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiener Liebeslabor Tests</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <h1>Wiener Liebeslabor Tests</h1>
+    <p class="muted">外部フレームワークなしのブラウザ内テストです。</p>
+    <button id="run-tests" type="button">テストを実行</button>
+    <section id="test-results" class="card-list" aria-live="polite"></section>
+  </main>
+  <div hidden>
+    <section id="title-screen" class="screen"></section>
+    <section id="name-screen" class="screen"><input id="player-name"><button id="start-game"></button></section>
+    <section id="game-screen" class="screen">
+      <div id="chapter-badge"></div><div id="character-stats"></div><div id="player-stats"></div>
+      <div id="scene-location"></div><div id="speaker-card"><span id="speaker-symbol"></span><strong id="speaker-name"></strong></div>
+      <p id="scene-text"></p><p id="translation-text"></p><div id="learning-box"></div><div id="choice-list"></div><div id="feedback-box"></div>
+      <details id="developer-box"><pre id="developer-info"></pre></details>
+    </section>
+    <section id="quiz-screen" class="screen"><div id="quiz-list"></div><button id="finish-quiz"></button></section>
+    <section id="vocab-screen" class="screen"><input id="vocab-search"><select id="vocab-category"></select><select id="vocab-filter"><option value="all"></option></select><div id="vocab-list"></div></section>
+    <section id="endings-screen" class="screen"><div id="ending-list"></div></section>
+    <section id="saves-screen" class="screen"><div id="save-slots"></div><textarea id="export-box"></textarea><input id="import-file" type="file"></section>
+    <section id="settings-screen" class="screen"><select id="lang-mode"></select><input id="font-size"><select id="theme-mode"></select><input id="reduce-motion" type="checkbox"><input id="developer-mode" type="checkbox"></section>
+    <section id="history-screen" class="screen"><div id="history-list"></div></section>
+    <div id="screen-title"></div><main id="main"></main>
+    <dialog id="confirm-dialog"><p id="confirm-text"></p><button value="cancel"></button></dialog>
+  </div>
+  <script src="translations.js"></script>
+  <script src="data/characters.js"></script>
+  <script src="data/vocabulary.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="data/endings.js"></script>
+  <script src="story/chapter1.js"></script>
+  <script src="story/chapter2.js"></script>
+  <script src="story/chapter3.js"></script>
+  <script src="story/chapter4.js"></script>
+  <script src="story/chapter5.js"></script>
+  <script src="story/epilogues.js"></script>
+  <script src="story/index.js"></script>
+  <script src="app.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>

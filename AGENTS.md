@@ -1,0 +1,30 @@
+# Codex Editing Rules
+
+- Keep the app Vanilla HTML, CSS, and JavaScript.
+- Do not introduce a framework without explicit user permission.
+- Do not make npm, Node.js, a bundler, a server, a database, an external API, a CDN, or an API key required.
+- Keep all paths relative so `index.html` works when opened directly and on GitHub Pages subdirectories.
+- Keep scenario data in `story/chapter*.js` and `story/epilogues.js`; do not move dialogue content into `app.js`.
+- Keep character, vocabulary, quiz, and ending data in `data/`.
+- Keep `story/index.js` responsible for combining and validating scenario data.
+- Keep UI/state logic in `app.js` and avoid mixing it with scenario writing.
+- Keep German mostly around CEFR B1.
+- Add explanations for difficult or B2-level expressions.
+- Preserve each character's personality and speech style:
+  - Elias: precise, calm, dry humor, cautious with feelings.
+  - Lukas: warm, philosophical, slightly Viennese in short explained expressions.
+  - Michael: direct, energetic, international, freedom-oriented.
+- Do not treat romance as the only successful result.
+- Respect consent, boundaries, independence, childfree choices, friendship, and single life.
+- Do not make the Japanese protagonist submissive or dependent.
+- Do not break translation keys or the `de` fallback behavior.
+- Do not show choice evaluation labels before the player chooses unless the design is intentionally changed.
+- Keep scene objects on the documented schema: `id`, `chapter`, `location`, `speaker`, `text`, `vocabularyIds`, `learningNotes`, and `choices`.
+- Keep choice objects on the documented schema: `id`, `text`, `tags`, `effects`, `feedback`, and `next`.
+- Keep vocabulary entries structured with stable `id`, German, part of speech, article, plural, Japanese, English, example, chapter, and category.
+- Validate scene transitions after changing story data.
+- After changes, run `tests.html` in a browser and fix failing tests.
+- Keep keyboard access, focus states, semantic HTML, and reduced-motion support.
+- Do not put user input directly into `innerHTML`; use `textContent`.
+- Do not leave dummy buttons for unimplemented features.
+- If audio is not implemented, do not add volume controls.
